@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buon compleanno Asia 💘</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#260d46,#792c91,#d653a9);
+}
+
+#balloons{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:0;
+}
+
+.balloon{
+ position:absolute;
+ bottom:-120px;
+ width:48px;
+ height:62px;
+ border-radius:50%;
+ animation:fly var(--duration) linear forwards;
+ box-shadow:inset -7px -8px #00000015;
+}
+
+.balloon:after{
+ content:"";
+ position:absolute;
+ top:60px;
+ left:23px;
+ height:85px;
+ border-left:1px solid white;
+}
+
+@keyframes fly{
+ 0%{transform:translateY(0) rotate(-8deg)}
+ 50%{transform:translateY(-55vh) rotate(8deg)}
+ 100%{transform:translateY(-125vh) rotate(-8deg)}
+}
+
+main{
+ position:relative;
+ z-index:1;
+ width:min(700px,92%);
+ margin:auto;
+ padding:35px 0 60px;
+}
+
+h1{
+ font-size:clamp(42px,9vw,75px);
+ text-shadow:0 0 25px #ff8acb;
+}
+
+h1 span{
+ color:#ffd2ef;
+}
+
+.subtitle{
+ font-size:18px;
+ color:#ffe3f5;
+}
+
+.panel{
+ margin-top:30px;
+ padding:25px 15px 35px;
+ border:1px solid #ffffff55;
+ border-radius:25px;
+ background:#ffffff19;
+ backdrop-filter:blur(8px);
+ box-shadow:0 15px 40px #18052666;
+}
+
+button{
+ cursor:pointer;
+ font-size:17px;
+ font-weight:bold;
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ color:#762b78;
+ background:linear-gradient(90deg,#ffd0eb,#e1c4ff);
+ box-shadow:0 5px 20px #0003;
+}
+
+button:active{transform:scale(.96)}
+
+#gift{
+ position:relative;
+ width:230px;
+ height:210px;
+ margin:35px auto 10px;
+ cursor:pointer;
+}
+
+.gift-body{
+ position:absolute;
+ bottom:0;
+ left:20px;
+ width:190px;
+ height:135px;
+ border-radius:10px;
+ background:linear-gradient(135deg,#ff80c5,#a45aff);
+ box-shadow:0 15px 30px #0005;
+}
+
+.gift-ribbon{
+ position:absolute;
+ left:105px;
+ bottom:0;
+ width:25px;
+ height:135px;
+ background:#ffe5a6;
+}
+
+.gift-lid{
+ position:absolute;
+ left:5px;
+ bottom:130px;
+ width:220px;
+ height:42px;
+ border-radius:8px;
+ background:#ffc5e6;
+ z-index:3;
+ transition:1s;
+}
+
+.bow{
+ position:absolute;
+ left:90px;
+ bottom:165px;
+ width:45px;
+ height:40px;
+ border:10px solid #ffe5a6;
+ border-radius:50%;
+ z-index:4;
+}
+
+#gift.open .gift-lid{
+ transform:translate(65px,-110px) rotate(25deg);
+}
+
+#letterStage{
+ display:none;
+ margin-top:35px;
+ animation:appear 1s;
+}
+
+#letterStage.show{display:block}
+
+.envelope{
+ position:relative;
+ width:290px;
+ height:185px;
+ max-width:90%;
+ margin:25px auto;
+ background:#ffe2f2;
+ border-radius:10px;
+ cursor:pointer;
+ box-shadow:0 10px 30px #0005;
+}
+
+.env-flap{
+ position:absolute;
+ inset:0;
+ background:#ffb5dc;
+ clip-path:polygon(0 0,100% 0,50% 65%);
+ transform-origin:top;
+ transition:.8s;
+ z-index:3;
+}
+
+.env-front{
+ position:absolute;
+ inset:0;
+ background:#f49ccc;
+ clip-path:polygon(0 100%,0 0,50% 60%,100% 0,100% 100%);
+}
+
+.seal{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ font-size:45px;
+ z-index:4;
+}
+
+.envelope.open .env-flap{
+ transform:rotateX(180deg);
+}
+
+#letterContent{
+ display:none;
+ margin:25px auto 0;
+ padding:25px;
+ max-width:550px;
+ color:#712b79;
+ background:#fff4fb;
+ border-radius:20px;
+ line-height:1.9;
+ box-shadow:0 10px 35px #0004;
+ animation:appear 1s;
+}
+
+#letterContent.show{display:block}
+
+#letterContent h2{
+ color:#bd4d9d;
+ font-size:27px;
+}
+
+#letterContent p{
+ font-size:18px;
+}
+
+.signature{
+ font-size:22px;
+ font-weight:bold;
+ color:#bd4d9d;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+#status{
+ color:#ffe1f5;
+ margin-top:20px;
+ min-height:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="balloons"></div>
+
+<main>
+
+<h1><span>Buon compleanno</span><br>Asia 💘</h1>
+
+<p class="subtitle">
+Oggi è il tuo giorno speciale! 🌸
+</p>
+
+<section class="panel">
+
+<h2>🎁 Il tuo regalo speciale</h2>
+
+<p>Premi la scatola per scoprire la sorpresa!</p>
+
+<div id="gift" onclick="openGift()">
+
+ <div class="bow"></div>
+ <div class="gift-lid"></div>
+ <div class="gift-body"></div>
+ <div class="gift-ribbon"></div>
+
+</div>
+
+<div id="letterStage">
+
+ <h2>💌 Una lettera per te!</h2>
+
+ <p>Tocca la busta per aprirla!</p>
+
+ <div class="envelope" onclick="openLetter()">
+
+  <div class="env-flap"></div>
+  <div class="env-front"></div>
+  <div class="seal">💘</div>
+
+ </div>
+
+ <div id="letterContent">
+
+  <h2>Per Asia 💘</h2>
+
+  <p>
+  Buon compleanno piccolina mia sei bellissima
+  ti amo tantissimo sei fantastica sei una diva
+  stai crescendo piccolina ti amo tantissimo
+  💘💘💘💘💋
+  </p>
+
+  <p>
+  Ti auguro una giornata piena di felicità,
+  sorrisi, sorprese e momenti indimenticabili.
+  Continua a brillare e a essere sempre te stessa! 🌸
+  </p>
+
+  <div class="signature">
+  Tanti auguri Asia! 💘
+  </div>
+
+ </div>
+
+</div>
+
+</section>
+
+<p id="status">
+🎵 La melodia partirà quando aprirai la lettera.
+</p>
+
+</main>
+
+<script>
+
+// PALLONCINI ANIMATI
+
+const balloonLayer=document.getElementById("balloons");
+
+const colors=[
+ "#ff80c5",
+ "#b77aff",
+ "#ffcf70",
+ "#ff9fba",
+ "#a4e8ff",
+ "#e4a5ff"
+];
+
+function createBalloon(){
+
+ const b=document.createElement("div");
+
+ b.className="balloon";
+
+ const color=colors[
+  Math.floor(Math.random()*colors.length)
+ ];
+
+ b.style.background=color;
+ b.style.left=Math.random()*100+"%";
+ b.style.setProperty(
+  "--duration",
+  (9+Math.random()*7)+"s"
+ );
+
+ balloonLayer.appendChild(b);
+
+ setTimeout(()=>b.remove(),17000);
+}
+
+for(let i=0;i<20;i++){
+ setTimeout(createBalloon,i*350);
+}
+
+setInterval(createBalloon,650);
+
+
+// APERTURA REGALO
+
+function openGift(){
+
+ const gift=document.getElementById("gift");
+
+ if(gift.classList.contains("open"))return;
+
+ gift.classList.add("open");
+
+ setTimeout(()=>{
+
+  document
+   .getElementById("letterStage")
+   .classList.add("show");
+
+  document
+   .getElementById("letterStage")
+   .scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+   });
+
+ },850);
+}
+
+
+// MELODIA TANTI AUGURI A TE
+
+function playBirthday(){
+
+ const AudioCtx=
+  window.AudioContext||
+  window.webkitAudioContext;
+
+ if(!AudioCtx)return false;
+
+ const ctx=new AudioCtx();
+
+ const notes=[
+  [392,.34],[392,.34],[440,.68],
+  [392,.68],[523.25,.68],[493.88,1.15],
+
+  [392,.34],[392,.34],[440,.68],
+  [392,.68],[587.33,.68],[523.25,1.15],
+
+  [392,.34],[392,.34],[783.99,.68],
+  [659.25,.68],[523.25,.68],
+  [493.88,.68],[440,1.15],
+
+  [698.46,.34],[698.46,.34],
+  [659.25,.68],[523.25,.68],
+  [587.33,.68],[523.25,1.35]
+ ];
+
+ let time=ctx.currentTime+.1;
+
+ notes.forEach(([frequency,duration])=>{
+
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+
+  osc.type="triangle";
+  osc.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(.0001,time);
+  gain.gain.exponentialRampToValueAtTime(
+   .15,time+.03
+  );
+
+  gain.gain.setValueAtTime(
+   .12,time+duration*.72
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+   .0001,time+duration*.96
+  );
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(time);
+  osc.stop(time+duration);
+
+  time+=duration+.045;
+
+ });
+
+ setTimeout(()=>{
+  ctx.close();
+ },30000);
+
+ return true;
+}
+
+
+// APERTURA LETTERA
+
+let opened=false;
+
+async function openLetter(){
+
+ if(opened)return;
+ opened=true;
+
+ const envelope=document.querySelector(".envelope");
+
+ envelope.classList.add("open");
+
+ document.getElementById("status").textContent=
+  "🎶 Tanti auguri a te...";
+
+ const AudioCtx=
+  window.AudioContext||
+  window.webkitAudioContext;
+
+ let audioStarted=false;
+
+ if(AudioCtx){
+  try{
+   audioStarted=await Promise.resolve(playBirthday());
+  }catch(e){}
+ }
+
+ setTimeout(()=>{
+
+  document
+   .getElementById("letterContent")
+   .classList.add("show");
+
+  document
+   .getElementById("letterContent")
+   .scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+   });
+
+  document.getElementById("status").textContent=
+   "💘 Una dedica speciale per Asia!";
+
+ },900);
+
+}
+
+</script>
+
+</body>
+</html>
