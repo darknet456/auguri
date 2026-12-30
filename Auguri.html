@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#792c91">
+<meta name="description" content="Una sorpresa speciale per Asia. Buon compleanno!">
+<title>Buon compleanno Asia 💘</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg,#260d46,#792c91,#d653a9);
+}
+
+#balloons {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  width: 43px;
+  height: 57px;
+  border-radius: 50%;
+  animation: fly var(--duration) linear forwards;
+  box-shadow: inset -7px -8px #00000015;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 55px;
+  left: 21px;
+  height: 85px;
+  border-left: 1px solid #ffffff99;
+}
+
+@keyframes fly {
+  0% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-55vh) rotate(8deg); }
+  100% { transform: translateY(-125vh) rotate(-8deg); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(700px,92%);
+  margin: auto;
+  padding: 25px 0 60px;
+}
+
+h1 {
+  font-size: clamp(36px,9vw,70px);
+  text-shadow: 0 0 25px #ff8acb;
+}
+
+h1 span {
+  color: #ffd2ef;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #ffe3f5;
+}
+
+.panel {
+  margin-top: 30px;
+  padding: 25px 15px 35px;
+  border: 1px solid #ffffff55;
+  border-radius: 25px;
+  background: #ffffff19;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 15px 40px #18052666;
+}
+
+#gift {
+  position: relative;
+  width: 230px;
+  height: 210px;
+  margin: 35px auto 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  width: 190px;
+  height: 135px;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#ff80c5,#a45aff);
+  box-shadow: 0 15px 30px #0005;
+}
+
+.gift-ribbon {
+  position: absolute;
+  left: 105px;
+  bottom: 0;
+  width: 25px;
+  height: 135px;
+  background: #ffe5a6;
+}
+
+.gift-lid {
+  position: absolute;
+  left: 5px;
+  bottom: 130px;
+  width: 220px;
+  height: 42px;
+  border-radius: 8px;
+  background: #ffc5e6;
+  z-index: 3;
+  transition: transform 1s;
+}
+
+.bow {
+  position: absolute;
+  left: 90px;
+  bottom: 165px;
+  width: 45px;
+  height: 40px;
+  border: 10px solid #ffe5a6;
+  border-radius: 50%;
+  z-index: 4;
+  transition: transform 1s;
+}
+
+#gift.open .gift-lid {
+  transform: translate(65px,-110px) rotate(25deg);
+}
+
+#gift.open .bow {
+  transform: translate(65px,-110px) rotate(25deg);
+}
+
+#letterStage {
+  display: none;
+  margin-top: 35px;
+  animation: appear 1s;
+}
+
+#letterStage.show {
+  display: block;
+}
+
+.envelope {
+  position: relative;
+  width: 290px;
+  height: 185px;
+  max-width: 90%;
+  margin: 25px auto;
+  background: #ffe2f2;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 30px #0005;
+  perspective: 700px;
+}
+
+.env-flap {
+  position: absolute;
+  inset: 0;
+  background: #ffb5dc;
+  clip-path: polygon(0 0,100% 0,50% 65%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  background: #f49ccc;
+  clip-path: polygon(0 100%,0 0,50% 60%,100% 0,100% 100%);
+}
+
+.seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 45px;
+  z-index: 4;
+  transition: opacity .3s;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+#letterContent {
+  display: none;
+  margin: 25px auto 0;
+  padding: 25px;
+  max-width: 550px;
+  color: #712b79;
+  background: #fff4fb;
+  border-radius: 20px;
+  line-height: 1.9;
+  box-shadow: 0 10px 35px #0004;
+  animation: appear 1s;
+}
+
+#letterContent.show {
+  display: block;
+}
+
+#letterContent h2 {
+  color: #bd4d9d;
+  font-size: 27px;
+}
+
+#letterContent p {
+  font-size: 18px;
+}
+
+.signature {
+  font-size: 22px;
+  font-weight: bold;
+  color: #bd4d9d;
+}
+
+#status {
+  color: #ffe1f5;
+  margin-top: 20px;
+  min-height: 25px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 380px) {
+  .panel { padding: 20px 10px; }
+  #letterContent { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon { animation-duration: 20s; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="balloons"></div>
+
+<main>
+
+<h1><span>Buon compleanno</span><br>Asia 💘</h1>
+
+<p class="subtitle">
+Oggi è il tuo giorno speciale! 🌸
+</p>
+
+<section class="panel">
+
+<h2>🎁 Il tuo regalo speciale</h2>
+<p>Premi la scatola per scoprire la sorpresa!</p>
+
+<div id="gift" role="button" tabindex="0"
+     aria-label="Apri il regalo" onclick="openGift()"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift()}">
+
+  <div class="bow"></div>
+  <div class="gift-lid"></div>
+  <div class="gift-body"></div>
+  <div class="gift-ribbon"></div>
+
+</div>
+
+<div id="letterStage">
+
+  <h2>💌 Una lettera per te!</h2>
+  <p>Tocca la busta per aprirla!</p>
+
+  <div class="envelope" role="button" tabindex="0"
+       aria-label="Apri la lettera"
+       onclick="openLetter()"
+       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+
+    <div class="env-flap"></div>
+    <div class="env-front"></div>
+    <div class="seal">💘</div>
+
+  </div>
+
+  <div id="letterContent">
+
+    <h2>Per Asia 💘</h2>
+
+    <p>
+      Buon compleanno piccolina mia sei bellissima
+      ti amo tantissimo sei fantastica sei una diva
+      stai crescendo piccolina ti amo tantissimo
+      💘💘💘💘💋
+    </p>
+
+    <p>
+      Ti auguro una giornata piena di felicità,
+      sorrisi, sorprese e momenti indimenticabili.
+      Continua a brillare e a essere sempre te stessa! 🌸
+    </p>
+
+    <div class="signature">
+      Tanti auguri Asia! 💘
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+<p id="status">
+🎵 La melodia partirà quando aprirai la lettera.
+</p>
+
+</main>
+
+<script>
+"use strict";
+
+// PALLONCINI
+
+const balloonLayer = document.getElementById("balloons");
+
+const colors = [
+  "#ff80c5",
+  "#b77aff",
+  "#ffcf70",
+  "#ff9fba",
+  "#a4e8ff",
+  "#e4a5ff"
+];
+
+function createBalloon() {
+  const b = document.createElement("div");
+  b.className = "balloon";
+
+  b.style.background =
+    colors[Math.floor(Math.random() * colors.length)];
+
+  b.style.left = Math.random() * 100 + "%";
+
+  b.style.setProperty(
+    "--duration",
+    (9 + Math.random() * 7) + "s"
+  );
+
+  balloonLayer.appendChild(b);
+
+  setTimeout(() => b.remove(), 17000);
+}
+
+for (let i = 0; i < 20; i++) {
+  setTimeout(createBalloon, i * 350);
+}
+
+setInterval(createBalloon, 650);
+
+
+// REGALO
+
+let giftOpened = false;
+let letterOpened = false;
+
+function openGift() {
+  if (giftOpened) return;
+  giftOpened = true;
+
+  document.getElementById("gift").classList.add("open");
+
+  setTimeout(() => {
+    const stage = document.getElementById("letterStage");
+    stage.classList.add("show");
+
+    stage.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 850);
+}
+
+
+// MELODIA - WEB AUDIO API
+
+async function playBirthday() {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    throw new Error("Audio non supportato");
+  }
+
+  const ctx = new AudioContextClass();
+
+  try {
+    if (ctx.state !== "running") {
+      await ctx.resume();
+    }
+
+    const notes = [
+      [392,.34],[392,.34],[440,.68],
+      [392,.68],[523.25,.68],[493.88,1.15],
+
+      [392,.34],[392,.34],[440,.68],
+      [392,.68],[587.33,.68],[523.25,1.15],
+
+      [392,.34],[392,.34],[783.99,.68],
+      [659.25,.68],[523.25,.68],
+      [493.88,.68],[440,1.15],
+
+      [698.46,.34],[698.46,.34],
+      [659.25,.68],[523.25,.68],
+      [587.33,.68],[523.25,1.35]
+    ];
+
+    let time = ctx.currentTime + 0.1;
+
+    notes.forEach(([frequency,duration]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.value = frequency;
+
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.exponentialRampToValueAtTime(.15, time + .03);
+      gain.gain.setValueAtTime(.12, time + duration * .72);
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        time + duration * .96
+      );
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(time);
+      osc.stop(time + duration);
+
+      time += duration + .045;
+    });
+
+    const totalTime = (time - ctx.currentTime) * 1000;
+
+    setTimeout(() => {
+      if (ctx.state !== "closed") {
+        ctx.close().catch(() => {});
+      }
+    }, totalTime + 500);
+
+    return totalTime;
+
+  } catch (error) {
+    await ctx.close().catch(() => {});
+    throw error;
+  }
+}
+
+
+// APERTURA LETTERA
+
+async function openLetter() {
+  if (letterOpened) return;
+  letterOpened = true;
+
+  const envelope = document.querySelector(".envelope");
+  const status = document.getElementById("status");
+  const content = document.getElementById("letterContent");
+
+  envelope.classList.add("open");
+  status.textContent = "🎶 Tanti auguri a te...";
+
+  try {
+    // L'audio viene avviato in seguito al tocco dell'utente.
+    const duration = await playBirthday();
+
+    setTimeout(() => {
+      content.classList.add("show");
+
+      content.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      status.textContent = "💘 Una dedica speciale per Asia!";
+    }, Math.max(900, duration - 300));
+
+  } catch (error) {
+    console.error("Errore audio:", error);
+
+    content.classList.add("show");
+    status.textContent =
+      "💘 Una dedica speciale per Asia!";
+
+    content.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+}
+</script>
+
+</body>
+</html>
